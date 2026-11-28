@@ -3,12 +3,11 @@ import resList from "../../utils/mockData";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
 
-// import useEffect if want to use that code 
+// import useEffect if want to use that code
 const Body = () => {
-
   // if we make state varivale (super powerful react variable) => by using useState Hook
 
-  // => this is normal js let variable , 
+  // => this is normal js let variable ,
   // let listOfRes=[
   //    {
   //       "card": {
@@ -26,7 +25,7 @@ const Body = () => {
   //                     "Beverages",
   //                      "Snacks"
   //                    ],
-  //                 "avgRating": 4.4,    
+  //                 "avgRating": 4.4,
   //                }
   //               }
   //           }
@@ -48,7 +47,7 @@ const Body = () => {
   //                               "Fast Food",
   //                               "Juice and shake"
   //                           ],
-  //                 "avgRating": 3.6,    
+  //                 "avgRating": 3.6,
   //                }
   //               }
   //           }
@@ -69,13 +68,13 @@ const Body = () => {
   //                     "Beverages",
   //                      "Snacks"
   //                    ],
-  //                 "avgRating": 4.2,    
+  //                 "avgRating": 4.2,
   //                }
   //               }
   //           }}
   //  ];
 
-  // local state variable 
+  // local state variable
   // let [listOfRes,setlistofRes] = useState([{ // declaration of local state variable
   //       "card": {
   //            "card": {
@@ -92,7 +91,7 @@ const Body = () => {
   //                     "Beverages",
   //                      "Snacks"
   //                    ],
-  //                 "avgRating": 4.4,    
+  //                 "avgRating": 4.4,
   //                }
   //               }
   //           }
@@ -114,7 +113,7 @@ const Body = () => {
   //                               "Fast Food",
   //                               "Juice and shake"
   //                           ],
-  //                 "avgRating": 3.6,    
+  //                 "avgRating": 3.6,
   //                }
   //               }
   //           }
@@ -135,14 +134,15 @@ const Body = () => {
   //                     "Beverages",
   //                      "Snacks"
   //                    ],
-  //                 "avgRating": 4.2,    
+  //                 "avgRating": 4.2,
   //                }
   //               }
   //           }}
-  //         ]); 
-
+  //         ]);
 
   const [listOfRestraunts, setlistOfRestraunts] = useState([]);
+  const [filteredList, setFilteredList] = useState([]);
+  const [searchText, setSearchText] = useState("");
 
   useEffect(() => {
     fetchData();
@@ -151,13 +151,19 @@ const Body = () => {
   const fetchData = async () => {
     try {
       const response = await fetch(
-        "https://namastedev.com/api/v1/listRestaurants"
+        "https://namastedev.com/api/v1/listRestaurants",
       );
 
       const json = await response.json();
       console.log(json);
-      setlistOfRestraunts(json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants);
-
+      setlistOfRestraunts(
+        json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+          ?.restaurants,
+      );
+      setFilteredList(
+        json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
+          ?.restaurants,
+      );
     } catch (error) {
       console.log("Error fetching data:", error);
     }
@@ -165,41 +171,60 @@ const Body = () => {
 
   // conditional rendering .
 
-  return listOfRestraunts.length === 0 ? <Shimmer /> : (
+  return listOfRestraunts.length === 0 ? (
+    <Shimmer />
+  ) : (
     <div className="body-container">
-      <div className="search-container">
-        <input type="text"></input>
-        <button onClick={() => {
-          //  card filter acc to text written in search and update UI
-        }} className="search-btn">Search</button>
-      </div>
-
-
-    {/* filter card according to avgRating */}
+      {/* filter card according to avgRating */}
       <div className="filter">
-        <button className="filter-btn" onClick={() => {
-          const filteredList = listOfRestraunts.filter((res) => {
-            return res.info.avgRating > 4.5;
-          })
+        <button
+          className="filter-btn"
+          onClick={() => {
+            const filteredList = listOfRestraunts.filter((res) => {
+              return res.info.avgRating > 4.5;
+            });
 
-          setlistOfRestraunts(filteredList);
-          console.log(listOfRestraunts);
-        }}>Top Rated Restraunts </button>
+            setFilteredList(filteredList);
+            console.log(listOfRestraunts);
+          }}
+        >
+          Top Rated Restraunts{" "}
+        </button>
+
+        <div className="search-container">
+          <input
+            type="text"
+            placeholder="Type keywords to search"
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+            }}
+          ></input>
+          <button
+            onClick={() => {
+              //  card filter acc
+              // text written in search and update UI
+
+              const filteredRes = listOfRestraunts.filter((res) => {
+                return res.info.name
+                  .toLowerCase()
+                  .includes(searchText.toLowerCase());
+              });
+              console.log(searchText);
+              setFilteredList(filteredRes);
+            }}
+            className="search-btn"
+          >
+            Search
+          </button>
+        </div>
       </div>
       <div className="res-container">
-
-
-        {listOfRestraunts.map((restraunt,index) => {
-          return (
-            <ResCard
-              resData={restraunt}
-              key={index}
-            />
-          );
+        {filteredList.map((restraunt, index) => {
+          return <ResCard resData={restraunt} key={index} />;
         })}
-
       </div>
     </div>
-  )
+  );
 };
 export default Body;
