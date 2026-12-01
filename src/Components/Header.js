@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LOGO_URL } from "../../utils/Constants";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
 const [loginButton, setloginButton] = useState("Login");
@@ -12,10 +13,14 @@ const [loginButton, setloginButton] = useState("Login");
     ></img>
     <div className="menu">
       <ul>
-        <li>Home</li>
-        <li>About Us</li>
-        <li>Contact us</li>
-        <li>Cart</li>
+        {/* linking -by traditional a href vs link  */}
+        {/* a href -> relaods the whole page. our whole page is getting refreshed - a new htttp request is made to the server and it returns a about page 
+        but in linking only it refreshed the component which has changed, whole page is not reloaded.  
+      
+        */}
+        <li><Link to="/" >Home</Link></li>
+        <li><Link to="/about">About</Link></li>
+        <li><Link to="/contact" >Contact us</Link></li>
         <button onClick={()=>{
          
        loginButton === "Login" ? setloginButton("Logout") : setloginButton("Login");

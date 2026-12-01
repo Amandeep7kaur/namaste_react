@@ -4,8 +4,8 @@
   "description": "namaste react learning",
   "scripts": {
     "test": "jest",
-    "start" : "parcel index.html",
-    "build" : "  build index.html"
+    "start": "parcel index.html",
+    "build": "  build index.html"
   },
   "repository": {
     "type": "git",
@@ -25,9 +25,10 @@
   },
   "dependencies": {
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^6.30.6"
   },
-  "browserslist" :[
+  "browserslist": [
     "last 2 versions"
   ]
 }
