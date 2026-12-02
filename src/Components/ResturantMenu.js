@@ -6,7 +6,7 @@ const ResturantMenu = () => {
     }, [])
 
     const fetchMenu = async () => {
-        const data = await fetch("");
+        const data = await fetch("https://namastedev.com/api/v1/listRestaurants/${restaurantId}");
         const menuData = await data.json();
         console.log(menuData);
     }

@@ -40,7 +40,7 @@ const appRouter = createBrowserRouter([
         element: <Contact />
       },
       {
-        path: "/restaurants/:res-id",
+        path: "/restaurants/:resId",
         element : <ResturantMenu/>
       }
       
