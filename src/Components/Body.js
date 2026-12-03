@@ -151,18 +151,24 @@ const Body = () => {
   const fetchData = async () => {
     try {
       const response = await fetch(
-        "https://namastedev.com/api/v1/listRestaurants",
+        "https://www.swiggy.com/dapi/restaurants/list/v5?lat=30.6783321&lng=76.7884713&collection=83633&tags=layout_CCS_NorthIndian&sortBy=&filters=&type=rcv2&offset=0&page_type=null",
       );
 
       const json = await response.json();
       console.log(json);
+
+      const restaurantsAll = json?.data?.cards?.filter((res) => {
+        return res?.card?.card?.info;
+      }) || [];
+
+
+
+
       setlistOfRestraunts(
-        json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
-          ?.restaurants,
+        restaurantsAll
       );
       setFilteredList(
-        json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle
-          ?.restaurants,
+        restaurantsAll
       );
     } catch (error) {
       console.log("Error fetching data:", error);
@@ -181,7 +187,7 @@ const Body = () => {
           className="filter-btn"
           onClick={() => {
             const filteredList = listOfRestraunts.filter((res) => {
-              return res.info.avgRating > 4.5;
+              return res?.card?.card?.info?.avgRating > 4.5;
             });
 
             setFilteredList(filteredList);
@@ -206,7 +212,7 @@ const Body = () => {
               // text written in search and update UI
 
               const filteredRes = listOfRestraunts.filter((res) => {
-                return res.info.name
+                return res?.card?.card?.info?.name
                   .toLowerCase()
                   .includes(searchText.toLowerCase());
               });
