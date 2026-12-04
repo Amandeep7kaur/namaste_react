@@ -6,7 +6,7 @@ import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import About from "./Components/About";
 import Contact from "./Components/Contact";
 import Error from "./Components/Error";
-import ResturantMenu from "./Components/Resturantmenu";
+import ResturantMenu from "./Components/ResturantMenu";
 
 const AppLayout = () => {
   return (
@@ -14,7 +14,7 @@ const AppLayout = () => {
       <Header></Header>
       {/* Outlet lets you show differnt body structure acc to the route ..
        if route is /about the header will be same and body will be about page. nav remain same basically.  */}
-      <Outlet></Outlet> 
+      <Outlet></Outlet>
 
     </div>
   );
@@ -29,7 +29,7 @@ const appRouter = createBrowserRouter([
     children: [
       {
         path: "/",
-        element: <Body/>,
+        element: <Body />,
       },
       {
         path: "/about",
@@ -41,7 +41,7 @@ const appRouter = createBrowserRouter([
       },
       {
         path: "/restaurants/:resId",
-        element : <ResturantMenu/>
+        element: <ResturantMenu />
       }
     ]
   },]
