@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import Shimmer from "./Shimmer";
+import { useParams } from "react-router-dom";
+import { ResMenuURL } from "../../utils/Constants";
 
 const ResturantMenu = () => {
-
+    const { resId } = useParams();
+    console.log(resId);
     const [resInfo, setResInfo] = useState(null);
 
     useEffect(() => {
@@ -10,17 +13,37 @@ const ResturantMenu = () => {
     }, [])
 
     const fetchMenu = async () => {
-        const data = await fetch(
-            `https://namastedev.com/api/v1/listRestaurantMenu/123456`
-        );
+        const data = await fetch(ResMenuURL + resId);
+
         const menuData = await data.json();
         console.log(menuData);
         setResInfo(menuData.data);
     }
 
+    // const fetchMenu = async () => {
+    //   try {
+    //     const url =
+    //       "https://www.swiggy.com/dapi/menu/pl?page-type=REGULAR_MENU&complete-menu=true&lat=30.6783321&lng=76.7884713&restaurantId=123456&catalog_qa=undefined&query=Pizza&submitAction=ENTER&source=collection";
+
+    //     const response = await fetch(url);
+
+    //     console.log("Status:", response.status);
+
+    //     const menuData = await response.json();
+
+    //     console.log("Menu Data:", menuData);
+
+    //     setResInfo(menuData.data);
+    //   } catch (error) {
+    //     console.log("Fetch error:", error);
+    //   }
+    // };
 
     if (resInfo === null) return <Shimmer />
     const { avgRating, cloudinaryImageId, name, id, cuisines } = resInfo?.cards[2]?.card?.card?.info;
+
+    const itemCards = resInfo?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1]?.card?.card?.itemCards;
+    console.log("itemcards =>  ", itemCards);
     return (
         <div className="ResMenu">
             <h1>{name}</h1>
@@ -29,10 +52,9 @@ const ResturantMenu = () => {
             <h2>{avgRating}</h2>
             <span>{cuisines.join(", ")}</span>
             <ul>
-                <li>Res menu list item</li>
-                <li>Res menu list item</li>
-                <li>Res menu list item</li>
-                <li>Res menu list</li>
+                {itemCards.map((item) => {
+                    return <li key={item?.card?.info?.id}>{item?.card?.info?.name}</li>
+                })}
             </ul>
         </div>
     )

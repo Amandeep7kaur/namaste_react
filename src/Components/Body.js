@@ -2,6 +2,7 @@ import ResCard from "./ResCard";
 import resList from "../../utils/mockData";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 
 // import useEffect if want to use that code
 const Body = () => {
@@ -151,18 +152,17 @@ const Body = () => {
   const fetchData = async () => {
     try {
       const response = await fetch(
-        "https://www.swiggy.com/dapi/restaurants/list/v5?lat=30.6783321&lng=76.7884713&collection=83633&tags=layout_CCS_NorthIndian&sortBy=&filters=&type=rcv2&offset=0&page_type=null",
+        "https://namastedev.com/api/v1/listRestaurants",
       );
 
       const json = await response.json();
       console.log(json);
 
-      const restaurantsAll = json?.data?.cards?.filter((res) => {
-        return res?.card?.card?.info;
+      const restaurantsAll = json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
+      
+      restaurantsAll.filter((res) => {
+        return res?.info;
       }) || [];
-
-
-
 
       setlistOfRestraunts(
         restaurantsAll
@@ -187,7 +187,7 @@ const Body = () => {
           className="filter-btn"
           onClick={() => {
             const filteredList = listOfRestraunts.filter((res) => {
-              return res?.card?.card?.info?.avgRating > 4.5;
+              return res?.info?.avgRating > 4.4;
             });
 
             setFilteredList(filteredList);
@@ -212,7 +212,7 @@ const Body = () => {
               // text written in search and update UI
 
               const filteredRes = listOfRestraunts.filter((res) => {
-                return res?.card?.card?.info?.name
+                return res?.info?.name
                   .toLowerCase()
                   .includes(searchText.toLowerCase());
               });
@@ -226,8 +226,8 @@ const Body = () => {
         </div>
       </div>
       <div className="res-container">
-        {filteredList.map((restraunt, index) => {
-          return <ResCard resData={restraunt} key={index} />;
+        {filteredList.map((restraunt) => {
+          return <Link  key={restraunt?.info?.id} to={"/restaurants/"+restraunt?.info?.id} ><ResCard  resData={restraunt} /></Link>;
         })}
       </div>
     </div>

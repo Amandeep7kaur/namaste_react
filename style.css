@@ -11,7 +11,7 @@
     border-bottom: 1px solid #656464;
 }
 
-.body-container, .ResMenu{
+.body-container, .ResMenu, .About-container{
     margin-top: 50px;
     margin-left: 100px;
     margin-right: 100px;
@@ -55,7 +55,10 @@
     width: 100%;
     object-fit: cover;
 }
-
+.res-card > h2,.res-card>p, .card-price{
+    text-decoration: none !important;
+    color: black;
+}
 .card-price {
     display: flex;
     justify-content: space-between;
