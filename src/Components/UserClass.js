@@ -12,8 +12,7 @@ class UserClass extends React.Component {
 
         this.state = {
             userInfo: {
-                name: "dummy",
-                loaction: "location"
+                results: []
             }
         }
     }
@@ -21,23 +20,24 @@ class UserClass extends React.Component {
     async componentDidMount() {
         // console.log(this.props.name + "child component did mount called")
 
-        const data = await fetch("https://api.github.com/users/Amandeep7kaur");
+        const data = await fetch("https://randomuser.me/api/");
         const jsonData = await data.json();
         this.setState({
             userInfo: jsonData
-            
+
         })
         console.log(jsonData);
     }
-
+    componentDidUpdate(){
+        console.log("component did update !")
+    }
     render() {
         // console.log("child render called ")
         // const { name, location, contact } = this.props;
         // const { count } = this.state;
 
-
-        const { name, location } = this.state.userInfo;
-
+        if (this.state.userInfo.results.length === 0) return <h2>Loading...</h2>;
+        const { email, gender, name, location } = this.state.userInfo.results[0];
 
         return (
             <div className="class-fxn-user">
@@ -48,9 +48,11 @@ class UserClass extends React.Component {
                     this.setState({ count: this.state.count + 1 })
                 }}>click</button> */}
 
+                <h3>name:{name.first + " " + name.last}</h3>
+                <h2>email: {email}</h2>
+                <h3>gender:{gender}</h3>
+                <h3>location:{location.country}</h3>
 
-                <h2>Name: {name}</h2>
-                <h3>location:{location}</h3>
                 {/* <h3>contact:{contact} </h3> */}
             </div>
         )
