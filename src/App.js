@@ -1,4 +1,4 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./Components/Header";
 import Body from "./Components/Body";
@@ -8,6 +8,9 @@ import Contact from "./Components/Contact";
 import Error from "./Components/Error";
 import ResturantMenu from "./Components/ResturantMenu";
 
+const Groceries = lazy(() => {
+  return import("./Components/Groceries")
+})
 const AppLayout = () => {
   return (
     <div className="App">
@@ -42,6 +45,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/restaurants/:resId",
         element: <ResturantMenu />
+      },
+      {
+        path: "/groceries",
+        element: <Suspense fallback={<h1>loading ......</h1>}><Groceries /></Suspense>
       }
     ]
   },]

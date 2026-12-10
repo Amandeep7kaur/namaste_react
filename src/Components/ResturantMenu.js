@@ -1,24 +1,30 @@
-import { useEffect, useState } from "react";
+
 import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
-import { ResMenuURL } from "../../utils/Constants";
+import useResturantMenu from "../../utils/useResturantMenu";
 
 const ResturantMenu = () => {
     const { resId } = useParams();
     console.log(resId);
-    const [resInfo, setResInfo] = useState(null);
 
-    useEffect(() => {
-        fetchMenu();
-    }, [])
+//custom hook => normal js fucntion helper functions which is used to abstract extra logic from comp so our comp becomes lighter 
+//  here how to fetch data , how resInfo is filling with data is concerned only to useResturantMenu hook . this comp only concerned baout how to show the data
+    const resInfo = useResturantMenu(resId);
+  
+// {this logic we moved to custom hook-------------------------------
+    // useEffect(() => {
+    //     fetchMenu();
+    // }, [])
 
-    const fetchMenu = async () => {
-        const data = await fetch(ResMenuURL + resId);
+    // const fetchMenu = async () => {
+    //     const data = await fetch(ResMenuURL + resId);
 
-        const menuData = await data.json();
-        console.log(menuData);
-        setResInfo(menuData.data);
-    }
+    //     const menuData = await data.json();
+    //     console.log(menuData);
+    //     setResInfo(menuData.data);
+    // }
+
+    // ---------------------------------------------------------------}
 
     // const fetchMenu = async () => {
     //   try {

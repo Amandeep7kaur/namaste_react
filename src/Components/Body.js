@@ -3,6 +3,7 @@ import resList from "../../utils/mockData";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../../utils/useOnlineStatus";
 
 // import useEffect if want to use that code
 const Body = () => {
@@ -159,7 +160,7 @@ const Body = () => {
       console.log(json);
 
       const restaurantsAll = json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
-      
+
       restaurantsAll.filter((res) => {
         return res?.info;
       }) || [];
@@ -176,6 +177,13 @@ const Body = () => {
   };
 
   // conditional rendering .
+
+  const onlineStatus = useOnlineStatus();
+  if (onlineStatus === false) {
+    return (
+      <h1> looks like you are offline .....</h1>
+    )
+  }
 
   return listOfRestraunts.length === 0 ? (
     <Shimmer />
@@ -227,7 +235,7 @@ const Body = () => {
       </div>
       <div className="res-container">
         {filteredList.map((restraunt) => {
-          return <Link  key={restraunt?.info?.id} to={"/restaurants/"+restraunt?.info?.id} ><ResCard  resData={restraunt} /></Link>;
+          return <Link key={restraunt?.info?.id} to={"/restaurants/" + restraunt?.info?.id} ><ResCard resData={restraunt} /></Link>;
         })}
       </div>
     </div>
