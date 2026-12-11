@@ -188,11 +188,13 @@ const Body = () => {
   return listOfRestraunts.length === 0 ? (
     <Shimmer />
   ) : (
-    <div className="body-container">
+
+    <div className="mt-[50px]">
+    <div className="max-w-[1440px] ml-auto mr-auto">
       {/* filter card according to avgRating */}
-      <div className="filter">
+      <div className="filter my-6 flex gap-4">
         <button
-          className="filter-btn"
+          className="py-1 px-3 text-md text-black bg-amber-600 rounded-sm "
           onClick={() => {
             const filteredList = listOfRestraunts.filter((res) => {
               return res?.info?.avgRating > 4.4;
@@ -205,8 +207,9 @@ const Body = () => {
           Top Rated Restraunts{" "}
         </button>
 
-        <div className="search-container">
+        <div className="search-container flex gap-1">
           <input
+          className="border border-solid border-black p-1 px-3 rounded-md"
             type="text"
             placeholder="Type keywords to search"
             value={searchText}
@@ -227,17 +230,18 @@ const Body = () => {
               console.log(searchText);
               setFilteredList(filteredRes);
             }}
-            className="search-btn"
+            className="search-btn py-1 px-3 text-md bg-black text-amber-500 rounded-sm  "
           >
             Search
           </button>
         </div>
       </div>
-      <div className="res-container">
+      <div className="res-container grid grid-cols-4 gap-6 ">
         {filteredList.map((restraunt) => {
           return <Link key={restraunt?.info?.id} to={"/restaurants/" + restraunt?.info?.id} ><ResCard resData={restraunt} /></Link>;
         })}
       </div>
+    </div>
     </div>
   );
 };
