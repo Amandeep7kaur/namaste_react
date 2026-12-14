@@ -7,11 +7,11 @@ const ResturantMenu = () => {
     const { resId } = useParams();
     console.log(resId);
 
-//custom hook => normal js fucntion helper functions which is used to abstract extra logic from comp so our comp becomes lighter 
-//  here how to fetch data , how resInfo is filling with data is concerned only to useResturantMenu hook . this comp only concerned baout how to show the data
+    //custom hook => normal js fucntion helper functions which is used to abstract extra logic from comp so our comp becomes lighter 
+    //  here how to fetch data , how resInfo is filling with data is concerned only to useResturantMenu hook . this comp only concerned baout how to show the data
     const resInfo = useResturantMenu(resId);
-  
-// {this logic we moved to custom hook-------------------------------
+
+    // {this logic we moved to custom hook-------------------------------
     // useEffect(() => {
     //     fetchMenu();
     // }, [])
@@ -48,20 +48,26 @@ const ResturantMenu = () => {
     if (resInfo === null) return <Shimmer />
     const { avgRating, cloudinaryImageId, name, id, cuisines } = resInfo?.cards[2]?.card?.card?.info;
 
-    const itemCards = resInfo?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards[1]?.card?.card?.itemCards;
+    const itemCards = resInfo?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR;
     console.log("itemcards =>  ", itemCards);
     return (
-        <div className="ResMenu">
-            <h1>{name}</h1>
-            <img src={cloudinaryImageId} />
-            <p>{id}</p>
-            <h2>{avgRating}</h2>
-            <span>{cuisines.join(", ")}</span>
-            <ul>
-                {itemCards.map((item) => {
+        <div className="ResMenu max-w-[1440px] ml-auto mr-auto mt-[50px] flex items-center flex-col ">
+            <h1 className="text-center text-xl font-bold text-amber-800 mb-3">{name}</h1>
+            <div className="flex gap-4 items-center mb-3">
+                <img className="w-10 h-10 rounded-md self-center" src={cloudinaryImageId} />
+                <h2 className="font-semibold text-lg text-center">{avgRating}⭐</h2>
+            </div>
+            <span className="font-semibold text-amber-800 text-center mb-3">Cuisines: {cuisines.join(", ")}</span>
+            {/* <ul>
+                {itemCards?.cards[1]?.card?.card?.itemCards?.map((item) => {
                     return <li key={item?.card?.info?.id}>{item?.card?.info?.name}</li>
                 })}
-            </ul>
+            </ul> */}
+
+            {itemCards?.cards?.map((itemCategory) => {
+                return 
+            })}
+
         </div>
     )
 }

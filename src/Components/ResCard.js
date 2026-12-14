@@ -26,4 +26,17 @@ const ResCard = ({ resData }) => {
     </div>
   );
 };
+// Higher order component => which takes a component enhances it and return a component 
+ export const withVegLabel = (ResCard) => {
+  return (props) => {
+    return (
+      <div className="relative">
+        <label className="absolute left-3 top-3 bg-black rounded-sm py-1 px-4 border border-solid border-white text-white font-medium text-md w-fit">Veg 🟢</label>
+        <ResCard{...props} />
+      </div>
+    )
+  }
+}
+
+
 export default ResCard;

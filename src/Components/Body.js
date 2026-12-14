@@ -1,4 +1,4 @@
-import ResCard from "./ResCard";
+import ResCard, { withVegLabel } from "./ResCard";
 import resList from "../../utils/mockData";
 import { useState, useEffect } from "react";
 import Shimmer from "./Shimmer";
@@ -146,6 +146,8 @@ const Body = () => {
   const [filteredList, setFilteredList] = useState([]);
   const [searchText, setSearchText] = useState("");
 
+  const VegLabelResCard = withVegLabel(ResCard);
+
   useEffect(() => {
     fetchData();
   }, []);
@@ -174,6 +176,7 @@ const Body = () => {
     } catch (error) {
       console.log("Error fetching data:", error);
     }
+
   };
 
   // conditional rendering .
@@ -190,58 +193,64 @@ const Body = () => {
   ) : (
 
     <div className="mt-[50px]">
-    <div className="max-w-[1440px] ml-auto mr-auto">
-      {/* filter card according to avgRating */}
-      <div className="filter my-6 flex gap-4">
-        <button
-          className="py-1 px-3 text-md text-black bg-amber-600 rounded-sm "
-          onClick={() => {
-            const filteredList = listOfRestraunts.filter((res) => {
-              return res?.info?.avgRating > 4.4;
-            });
-
-            setFilteredList(filteredList);
-            console.log(listOfRestraunts);
-          }}
-        >
-          Top Rated Restraunts{" "}
-        </button>
-
-        <div className="search-container flex gap-1">
-          <input
-          className="border border-solid border-black p-1 px-3 rounded-md"
-            type="text"
-            placeholder="Type keywords to search"
-            value={searchText}
-            onChange={(e) => {
-              setSearchText(e.target.value);
-            }}
-          ></input>
+      <div className="max-w-[1440px] ml-auto mr-auto">
+        {/* filter card according to avgRating */}
+        <div className="filter my-6 flex gap-4">
           <button
+            className="py-1 px-3 text-md text-black bg-amber-600 rounded-sm "
             onClick={() => {
-              //  card filter acc
-              // text written in search and update UI
-
-              const filteredRes = listOfRestraunts.filter((res) => {
-                return res?.info?.name
-                  .toLowerCase()
-                  .includes(searchText.toLowerCase());
+              const filteredList = listOfRestraunts.filter((res) => {
+                return res?.info?.avgRating > 4.4;
               });
-              console.log(searchText);
-              setFilteredList(filteredRes);
+
+              setFilteredList(filteredList);
+              console.log(listOfRestraunts);
             }}
-            className="search-btn py-1 px-3 text-md bg-black text-amber-500 rounded-sm  "
           >
-            Search
+            Top Rated Restraunts{" "}
           </button>
+
+          <div className="search-container flex gap-1">
+            <input
+              className="border border-solid border-black p-1 px-3 rounded-md"
+              type="text"
+              placeholder="Type keywords to search"
+              value={searchText}
+              onChange={(e) => {
+                setSearchText(e.target.value);
+              }}
+            ></input>
+            <button
+              onClick={() => {
+                //  card filter acc
+                // text written in search and update UI
+
+                const filteredRes = listOfRestraunts.filter((res) => {
+                  return res?.info?.name
+                    .toLowerCase()
+                    .includes(searchText.toLowerCase());
+                });
+                console.log(searchText);
+                setFilteredList(filteredRes);
+              }}
+              className="search-btn py-1 px-3 text-md bg-black text-amber-500 rounded-sm"
+            >
+              Search
+            </button>
+          </div>
+        </div>
+        <div className="res-container grid grid-cols-4 gap-6 ">
+          {filteredList.map((restraunt) => {
+            return <Link key={restraunt?.info?.id} to={"/restaurants/" + restraunt?.info?.id} >
+
+              {/* we write logic to check if data has veg then show vegLabelResCard comp else show normal resCard */}
+              {restraunt.info.veg === true ? (<VegLabelResCard resData={restraunt}/>) : (<ResCard resData={restraunt} />)}
+
+            </Link>;
+
+          })}
         </div>
       </div>
-      <div className="res-container grid grid-cols-4 gap-6 ">
-        {filteredList.map((restraunt) => {
-          return <Link key={restraunt?.info?.id} to={"/restaurants/" + restraunt?.info?.id} ><ResCard resData={restraunt} /></Link>;
-        })}
-      </div>
-    </div>
     </div>
   );
 };
