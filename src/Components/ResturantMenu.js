@@ -2,7 +2,7 @@
 import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
 import useResturantMenu from "../../utils/useResturantMenu";
-
+import ResturantCategory from "./ResturantCategory";
 const ResturantMenu = () => {
     const { resId } = useParams();
     console.log(resId);
@@ -57,15 +57,10 @@ const ResturantMenu = () => {
                 <img className="w-10 h-10 rounded-md self-center" src={cloudinaryImageId} />
                 <h2 className="font-semibold text-lg text-center">{avgRating}⭐</h2>
             </div>
-            <span className="font-semibold text-amber-800 text-center mb-3">Cuisines: {cuisines.join(", ")}</span>
-            {/* <ul>
-                {itemCards?.cards[1]?.card?.card?.itemCards?.map((item) => {
-                    return <li key={item?.card?.info?.id}>{item?.card?.info?.name}</li>
-                })}
-            </ul> */}
+            <span className="font-semibold text-amber-800 text-center mb-10">Cuisines: {cuisines.join(", ")}</span>
 
-            {itemCards?.cards?.map((itemCategory) => {
-                return 
+            {itemCards?.cards?.map((itemCategory, index) => {
+                return <ResturantCategory data={itemCategory?.card?.card} key={index} />
             })}
 
         </div>
