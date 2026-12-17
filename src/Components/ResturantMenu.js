@@ -3,6 +3,7 @@ import Shimmer from "./Shimmer";
 import { useParams } from "react-router-dom";
 import useResturantMenu from "../../utils/useResturantMenu";
 import ResturantCategory from "./ResturantCategory";
+import { useState } from "react";
 const ResturantMenu = () => {
     const { resId } = useParams();
     console.log(resId);
@@ -45,6 +46,8 @@ const ResturantMenu = () => {
     //   }
     // };
 
+    const [showIndex, setShowIndex] = useState(0);
+
     if (resInfo === null) return <Shimmer />
     const { avgRating, cloudinaryImageId, name, id, cuisines } = resInfo?.cards[2]?.card?.card?.info;
 
@@ -58,9 +61,15 @@ const ResturantMenu = () => {
                 <h2 className="font-semibold text-lg text-center">{avgRating}⭐</h2>
             </div>
             <span className="font-semibold text-amber-800 text-center mb-10">Cuisines: {cuisines.join(", ")}</span>
-
             {itemCards?.cards?.map((itemCategory, index) => {
-                return <ResturantCategory data={itemCategory?.card?.card} key={index} />
+                return (
+                    <ResturantCategory
+                        data={itemCategory?.card?.card}
+                        showItems={index === showIndex}
+                        setShowIndex={() => setShowIndex(index)}
+                        key={index}
+                    />
+                );
             })}
 
         </div>

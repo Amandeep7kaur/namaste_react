@@ -146,7 +146,8 @@ const Body = () => {
   const [filteredList, setFilteredList] = useState([]);
   const [searchText, setSearchText] = useState("");
 
-  const VegLabelResCard = withVegLabel(ResCard);
+  // basically this comp has veg label inside it. 
+  const VegLabelResCard = withVegLabel(ResCard);  
 
   useEffect(() => {
     fetchData();

@@ -1,12 +1,14 @@
 import { useState } from "react";
 import CategoryItemList from "./CategoryItemList";
-const ResturantCategory = ({ data }) => {
+const ResturantCategory = ({ data, showItems, setShowIndex}) => {
 
-    const [showItems, setShowItems] = useState(false);
-    console.log(data);
+    // const [showItems, setShowItems] = useState(false);
+    // console.log(data);
+
+    // we did lisfting the state up => we give power to show or hide to the parent of this comp. that will tell us whether to show or hide 
 
     const handleClick = () => {
-        showItems === false ? setShowItems(true) : setShowItems(false)
+       setShowIndex();
     }
 
     return !data?.title ? null : (
