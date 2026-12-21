@@ -1,7 +1,7 @@
 import { createContext } from "react"
 
 const UserContext = createContext({
-    loggedInUser: "Aman/You",
+    loggedInUser: "Amandeep",
 });
 
 export default UserContext;

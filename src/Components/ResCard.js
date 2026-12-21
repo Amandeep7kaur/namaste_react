@@ -1,6 +1,12 @@
+
+import UserContext from "../../utils/UserContext";
 import { CDN_URL } from "../../utils/Constants";
+import { useContext } from "react";
+
 const ResCard = ({ resData }) => {
   const { name, cuisines, avgRating, costForTwo, cloudinaryImageId } = resData?.info;
+
+  const {loggedInUser} = useContext(UserContext);
   return (
     <div className="res-card flex flex-col gap-2 p-3 bg-amber-100 rounded-md">
 
@@ -23,6 +29,7 @@ const ResCard = ({ resData }) => {
         <p className="font-semibold">{costForTwo}</p>
         <p className="text-green-950" ><span className="font-semibold">{avgRating} </span>stars</p>
       </div>
+      <h5 className="text-black text-lg">{loggedInUser}</h5>
     </div>
   );
 };

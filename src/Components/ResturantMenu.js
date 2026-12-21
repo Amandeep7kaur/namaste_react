@@ -54,7 +54,7 @@ const ResturantMenu = () => {
     const itemCards = resInfo?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR;
     console.log("itemcards =>  ", itemCards);
     return (
-        <div className="ResMenu max-w-[1440px] ml-auto mr-auto mt-[50px] flex items-center flex-col ">
+        <div className="ResMenu max-w-[1440px] ml-auto mr-auto mt-[50px] flex items-center flex-col  pl-2 pr-2">
             <h1 className="text-center text-xl font-bold text-amber-800 mb-3">{name}</h1>
             <div className="flex gap-4 items-center mb-3">
                 <img className="w-10 h-10 rounded-md self-center" src={cloudinaryImageId} />
@@ -66,7 +66,7 @@ const ResturantMenu = () => {
                     <ResturantCategory
                         data={itemCategory?.card?.card}
                         showItems={index === showIndex}
-                        setShowIndex={() => setShowIndex(index)}
+                        setShowIndex={() =>  setShowIndex(showIndex === index ? null : index)}
                         key={index}
                     />
                 );

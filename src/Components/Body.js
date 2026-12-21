@@ -1,9 +1,10 @@
 import ResCard, { withVegLabel } from "./ResCard";
 import resList from "../../utils/mockData";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../../utils/useOnlineStatus";
+import UserContext from "../../utils/UserContext";
 
 // import useEffect if want to use that code
 const Body = () => {
@@ -147,7 +148,7 @@ const Body = () => {
   const [searchText, setSearchText] = useState("");
 
   // basically this comp has veg label inside it. 
-  const VegLabelResCard = withVegLabel(ResCard);  
+  const VegLabelResCard = withVegLabel(ResCard);
 
   useEffect(() => {
     fetchData();
@@ -188,6 +189,10 @@ const Body = () => {
       <h1> looks like you are offline .....</h1>
     )
   }
+
+  const { setUserName , loggedInUser } = useContext(UserContext);
+
+
 
   return listOfRestraunts.length === 0 ? (
     <Shimmer />
@@ -238,6 +243,9 @@ const Body = () => {
             >
               Search
             </button>
+
+            <div className="ml-1.5">  <label>UserName: </label>
+              <input type="text" className="border border-black p-1" value={loggedInUser} onChange={(e) => setUserName(e.target.value)}></input></div>
           </div>
         </div>
         <div className="res-container grid grid-cols-4 gap-6 ">
@@ -245,7 +253,7 @@ const Body = () => {
             return <Link key={restraunt?.info?.id} to={"/restaurants/" + restraunt?.info?.id} >
 
               {/* we write logic to check if data has veg then show vegLabelResCard comp else show normal resCard */}
-              {restraunt.info.veg === true ? (<VegLabelResCard resData={restraunt}/>) : (<ResCard resData={restraunt} />)}
+              {restraunt.info.veg === true ? (<VegLabelResCard resData={restraunt} />) : (<ResCard resData={restraunt} />)}
 
             </Link>;
 

@@ -14,7 +14,7 @@ const Header = () => {
 
   return (
 
-    <div className=" bg-[#fbf3c2]">
+    <div className=" bg-[#fbf3c2] pl-2 pr-2">
       <div className="flex justify-between max-w-[1440px] ml-auto mr-auto items-center h-30">
         <img src="/logo.png" className="w-[150px]" alt="Logo" />
         <div className="menu">

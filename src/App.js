@@ -16,16 +16,19 @@ const Groceries = lazy(() => {
 const AppLayout = () => {
 
   const [userName, setUserName] = useState();
+
   useEffect(() => {
-    // make an api call and cehkc auntentication and reieve data 
+    // make an api call and check auntentication and reieve data 
     const data = {
-      name: "amandeep",
+      name: "Amandeep",
     }
     setUserName(data.name);
   }, []);
 
+  //  context provider is used to tell our app, (whole App) / [whatever is wrapped inside context.provider] that user is changed--> so that in our whole app the new valie is updated 
+  // i Can use Context.Provider for a portion also, Also i can change another value to some portion like in Header i can use another value
   return (
-    <UserContext.Provider value={{ loggedInUser: userName }}>
+    <UserContext.Provider value={{ loggedInUser: userName , setUserName}}>
       <div className="App">
         <Header></Header>
         {/* Outlet lets you show differnt body structure acc to the route ..
