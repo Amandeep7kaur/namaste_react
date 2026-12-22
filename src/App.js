@@ -9,7 +9,9 @@ import Error from "./Components/Error";
 import ResturantMenu from "./Components/ResturantMenu";
 import { useState } from "react";
 import UserContext from "../utils/UserContext";
-
+import { Provider } from "react-redux";
+import AppStore from "../utils/AppStore";
+ 
 const Groceries = lazy(() => {
   return import("./Components/Groceries")
 })
@@ -28,6 +30,7 @@ const AppLayout = () => {
   //  context provider is used to tell our app, (whole App) / [whatever is wrapped inside context.provider] that user is changed--> so that in our whole app the new valie is updated 
   // i Can use Context.Provider for a portion also, Also i can change another value to some portion like in Header i can use another value
   return (
+    <Provider store={AppStore}>
     <UserContext.Provider value={{ loggedInUser: userName , setUserName}}>
       <div className="App">
         <Header></Header>
@@ -37,6 +40,7 @@ const AppLayout = () => {
 
       </div>
     </UserContext.Provider>
+    </Provider>
   );
 };
 

@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import useResturantMenu from "../../utils/useResturantMenu";
 import ResturantCategory from "./ResturantCategory";
 import { useState } from "react";
+import { CDN_URL } from "../../utils/Constants";
 const ResturantMenu = () => {
     const { resId } = useParams();
     console.log(resId);
@@ -57,7 +58,7 @@ const ResturantMenu = () => {
         <div className="ResMenu max-w-[1440px] ml-auto mr-auto mt-[50px] flex items-center flex-col  pl-2 pr-2">
             <h1 className="text-center text-xl font-bold text-amber-800 mb-3">{name}</h1>
             <div className="flex gap-4 items-center mb-3">
-                <img className="w-10 h-10 rounded-md self-center" src={cloudinaryImageId} />
+                <img className="w-20 h-20 rounded-md self-center " src={CDN_URL + cloudinaryImageId} />
                 <h2 className="font-semibold text-lg text-center">{avgRating}⭐</h2>
             </div>
             <span className="font-semibold text-amber-800 text-center mb-10">Cuisines: {cuisines.join(", ")}</span>
@@ -66,7 +67,7 @@ const ResturantMenu = () => {
                     <ResturantCategory
                         data={itemCategory?.card?.card}
                         showItems={index === showIndex}
-                        setShowIndex={() =>  setShowIndex(showIndex === index ? null : index)}
+                        setShowIndex={() => setShowIndex(showIndex === index ? null : index)}
                         key={index}
                     />
                 );
