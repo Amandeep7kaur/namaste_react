@@ -37,7 +37,7 @@ const Header = () => {
             <li className="text-lg text-amber-800"><Link to="/about">About</Link></li>
             <li className="text-lg text-amber-800"><Link to="/contact" >Contact us</Link></li>
             <li className="text-lg text-amber-800"><Link to="/groceries" >Groceries</Link></li>
-            <li className="text-lg text-amber-800 font-semibold">Cart🛒-{cartItems.length}</li>
+            <li className="text-lg text-amber-800 font-semibold"><Link to="/cart">Cart🛒-{cartItems.length}</Link></li>
             <li className="text-lg text-amber-800" >User:{loggedInUser}</li>
             <button onClick={() => {
 

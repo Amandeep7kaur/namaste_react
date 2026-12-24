@@ -11,6 +11,7 @@ import { useState } from "react";
 import UserContext from "../utils/UserContext";
 import { Provider } from "react-redux";
 import AppStore from "../utils/AppStore";
+import Cart from "./Components/Cart";
  
 const Groceries = lazy(() => {
   return import("./Components/Groceries")
@@ -70,7 +71,11 @@ const appRouter = createBrowserRouter([
       {
         path: "/groceries",
         element: <Suspense fallback={<h1>loading ......</h1>}><Groceries /></Suspense>
-      }
+      },
+       {
+        path: "/cart",
+        element: <Cart />
+      },
     ]
   },]
 )

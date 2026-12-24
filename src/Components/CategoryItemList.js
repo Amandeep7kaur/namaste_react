@@ -4,9 +4,9 @@ import { additem } from "../../utils/cartSlice";
 const CategoryItemList = ({ items }) => {
     console.log(items);
 
-    const dispatch = useDispatch();
-    const handleAddItem = () => {
-        dispatch(additem("pizzaaaaaa"));
+    const dispatch = useDispatch(); //getting access to dispatch
+    const handleAddItem = (item) => {
+        dispatch(additem(item));
     }
 
     return (
@@ -20,7 +20,7 @@ const CategoryItemList = ({ items }) => {
                     </div>
                     <div className="w-40 relative">
                         <img src={CDN_URL + item?.card?.info?.imageId} className="w-full rounded-xl"></img>
-                        <button className="text-black font-semibold bg-white absolute px-3 py-1 rounded-md bottom-1 left-6" onClick={handleAddItem}> Add to Cart </button>
+                        <button className="text-black font-semibold bg-white absolute px-3 py-1 rounded-md bottom-1 left-6" onClick={()=> handleAddItem(item)}> Add to Cart </button>
                     </div>
                 </div>
             })}
